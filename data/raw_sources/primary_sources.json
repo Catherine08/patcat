@@ -1,0 +1,98 @@
+[
+  {
+    "source_id": "src_kogan_2017_clicker",
+    "title": "Assessment of Clicker Training for Shelter Cats",
+    "authors": ["Lori Kogan", "Cheryl Kolus", "Regina Schoenfeld-Tacher"],
+    "organization_or_journal": "Animals (Basel)",
+    "year": 2017,
+    "evidence_level": "B",
+    "doi": "10.3390/ani7100073",
+    "pmid": "28937608",
+    "url": "https://doi.org/10.3390/ani7100073",
+    "key_finding_zh": "短时正向强化响片训练可让猫咪稳定学会目标触碰、坐下、转圈与击掌，同时降低应激并提升探索意愿。"
+  },
+  {
+    "source_id": "src_vitale_2017_preference",
+    "title": "Social interaction, food, scent or toys? A formal assessment of domestic pet and shelter cat preferences",
+    "authors": ["Kristyn R. Vitale Shreve", "Lindsay R. Mehrkam", "Monique A. R. Udell"],
+    "organization_or_journal": "Behavioural Processes",
+    "year": 2017,
+    "evidence_level": "B",
+    "doi": "10.1016/j.beproc.2017.03.016",
+    "pmid": "28343989",
+    "url": "https://doi.org/10.1016/j.beproc.2017.03.016",
+    "key_finding_zh": "猫咪奖励偏好存在显著个体差异，人猫社交互动与食物同样处于第一梯队，不贪吃猫可改用陪玩或抚摸强化。"
+  },
+  {
+    "source_id": "src_quimby_2021_lifestage",
+    "title": "2021 AAHA/AAFP Feline Life Stage Guidelines",
+    "authors": ["Jessica Quimby", "S. Gowland", "H. C. Carney", "T. DePorter", "P. Plummer", "J. Westropp"],
+    "organization_or_journal": "JFMS / JAAHA",
+    "year": 2021,
+    "evidence_level": "A",
+    "doi": "10.1177/1098612X21993657",
+    "pmid": "33627003",
+    "url": "https://doi.org/10.1177/1098612X21993657",
+    "key_finding_zh": "幼猫应及早用正向奖励做温和脱敏；明确禁止任何体罚、喷水、大声吓唬等厌恶刺激，以免引发恐惧与攻击。"
+  },
+  {
+    "source_id": "src_rodan_2022_catfriendly",
+    "title": "2022 AAFP/ISFM Cat Friendly Veterinary Interaction Guidelines: Approach and Handling Techniques",
+    "authors": ["Ilona Rodan", "N. Dowgray", "H. C. Carney", "S. L. H. Ellis", "S. Heath"],
+    "organization_or_journal": "Journal of Feline Medicine and Surgery",
+    "year": 2022,
+    "evidence_level": "A",
+    "doi": "10.1177/1098612X221128760",
+    "pmid": null,
+    "url": "https://doi.org/10.1177/1098612X221128760",
+    "key_finding_zh": "尊重猫咪自主选择与控制感，放弃强行按压；通过飞机耳、急促甩尾、瞳孔放大等信号在压力超限前及时暂停。"
+  },
+  {
+    "source_id": "src_ellis_2013_five_pillars",
+    "title": "AAFP and ISFM Feline Environmental Needs Guidelines",
+    "authors": ["Sarah L. H. Ellis", "Ilona Rodan", "Hazel C. Carney", "Sarah Heath"],
+    "organization_or_journal": "Journal of Feline Medicine and Surgery",
+    "year": 2013,
+    "evidence_level": "A",
+    "doi": "10.1177/1098612X13477537",
+    "pmid": null,
+    "url": "https://doi.org/10.1177/1098612X13477537",
+    "key_finding_zh": "健康猫环境五大支柱：安全空间、多点分离资源、远程模拟捕猎玩耍、可预测正向互动与尊重猫咪嗅觉。"
+  },
+  {
+    "source_id": "src_pratsch_2018_carrier",
+    "title": "Carrier training cats reduces stress on transport to a veterinary practice",
+    "authors": ["Lydia Pratsch", "Nadine Mohr", "Rupert Palme", "Christine Arhant"],
+    "organization_or_journal": "Applied Animal Behaviour Science",
+    "year": 2018,
+    "evidence_level": "B",
+    "doi": "10.1016/j.applanim.2018.05.025",
+    "pmid": null,
+    "url": "https://doi.org/10.1016/j.applanim.2018.05.025",
+    "key_finding_zh": "通过常驻摆放 + 短时正向强化循序完成进箱、短关门和轻提练习，可显著降低猫咪就医转运应激。"
+  },
+  {
+    "source_id": "src_carney_2014_housesoiling",
+    "title": "AAFP and ISFM Guidelines for Diagnosing and Solving House-Soiling Behavior in Cats",
+    "authors": ["Hazel C. Carney", "Tammy P. Sadek", "Terry M. Curtis", "Sarah Heath"],
+    "organization_or_journal": "Journal of Feline Medicine and Surgery",
+    "year": 2014,
+    "evidence_level": "A",
+    "doi": "10.1177/1098612X14539092",
+    "pmid": "24966283",
+    "url": "https://doi.org/10.1177/1098612X14539092",
+    "key_finding_zh": "乱尿首先要排除泌尿系统疾病，其次核查猫砂盆黄金法则（猫数+1、大尺寸开放盆、无香细膨润土、安静通风、每天铲 1-2 次）。"
+  },
+  {
+    "source_id": "src_freeman_2011_wsava",
+    "title": "WSAVA Nutritional Assessment Guidelines",
+    "authors": ["Lisa M. Freeman", "Iva Bečvářová", "Nick Cave", "Clayton MacKay"],
+    "organization_or_journal": "Journal of Small Animal Practice",
+    "year": 2011,
+    "evidence_level": "A",
+    "doi": "10.1111/j.1748-5827.2011.01079.x",
+    "pmid": null,
+    "url": "https://doi.org/10.1111/j.1748-5827.2011.01079.x",
+    "key_finding_zh": "营养评估应作为第五项生命体征：按生命阶段提供足量动物蛋白与完整营养（AAFCO/FEDIAF标准），并结合 ASPCA 严防百合、葱蒜、葡萄、木糖醇等致命毒物。"
+  }
+]

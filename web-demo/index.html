@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>CatCat · 科学养猫管家</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="stage">
+    <div class="phone-frame">
+      <!-- Warm Playful Header with Illustrated Cat Mascot -->
+      <header class="top-bar">
+        <div class="top-row">
+          <div class="cat-identity">
+            <div id="catAvatar" class="cat-avatar" aria-hidden="true"></div>
+            <div>
+              <div id="greetingLine" class="greeting-title">嗨，团子今天想学什么？</div>
+              <div id="catSubtitle" class="greeting-sub">4月龄英短 · 🍗 爱吃冻干</div>
+            </div>
+          </div>
+          <button id="openAuthorityTopBtn" class="trust-pill" type="button" title="查看科学循证标准">
+            <span class="shield-dot">🛡</span> 国际循证
+          </button>
+        </div>
+
+        <div id="catSwitcher" class="cat-switcher"></div>
+      </header>
+
+      <!-- Scrollable Main Body -->
+      <main class="main-scroll">
+        <!-- TAB 1: 问管家 -->
+        <section id="tab-ask" class="tab-view active">
+          <div class="ask-box">
+            <textarea
+              id="queryInput"
+              rows="2"
+              placeholder="说说小猫怎么了，或者直接拍照/拍视频问我～"
+            ></textarea>
+
+            <div id="askMediaPreview" class="media-strip hidden"></div>
+
+            <div class="ask-actions">
+              <div class="ask-left-tools">
+                <button id="voiceBtn" class="icon-pill" type="button">🎙 语音</button>
+                <label class="icon-pill">
+                  📷 拍图/视频
+                  <input id="askMediaInput" type="file" accept="image/*,video/*" hidden />
+                </label>
+              </div>
+              <button id="askSubmitBtn" class="cta-btn" type="button">问管家</button>
+            </div>
+
+            <div class="quick-ask-row">
+              <button class="quick-pill active-chip" data-preset="sit_paw">🐾 坐下握手老扑手</button>
+              <button class="quick-pill" data-preset="no_treat">🐟 不爱吃零食怎么训</button>
+              <button class="quick-pill" data-preset="carrier">🧳 进猫包就哈气</button>
+              <button class="quick-pill soft-warn" data-preset="punish">💦 咬手能喷水吗</button>
+              <button class="quick-pill soft-danger" data-preset="emergency">🚨 蹲砂盆尿不出</button>
+            </div>
+          </div>
+
+          <div id="askResult" class="feed-stack"></div>
+        </section>
+
+        <!-- TAB 2: 练一练 -->
+        <section id="tab-train" class="tab-view">
+          <!-- Tactile Clicker + 3-Min Countdown Ring -->
+          <div class="studio-card">
+            <div class="studio-left">
+              <button id="clickerBtn" class="paw-clicker" type="button">
+                <span class="paw-emoji">🐾</span>
+                <span class="paw-label">咔哒！</span>
+              </button>
+              <div class="clicker-hint">做对瞬间点一下，1秒给奖</div>
+            </div>
+            <div class="studio-right">
+              <div class="ring-wrap">
+                <svg class="timer-ring" viewBox="0 0 100 100">
+                  <circle class="ring-bg" cx="50" cy="50" r="42"></circle>
+                  <circle id="ringProgress" class="ring-fg" cx="50" cy="50" r="42"></circle>
+                </svg>
+                <div class="ring-center">
+                  <div id="timerDisplay" class="ring-time">03:00</div>
+                  <div class="ring-cap">幼猫专注上限</div>
+                </div>
+              </div>
+              <div class="ring-btns">
+                <button id="timerToggleBtn" class="mini-cta" type="button">▶ 开始</button>
+                <button id="timerResetBtn" class="mini-ghost" type="button">重置</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Progress & Compact Check-in -->
+          <div class="soft-card">
+            <div class="card-head">
+              <div>
+                <h3 id="planCardTitle">7 天训练进度</h3>
+                <div class="sub-cap">每天 1–2 次，轻松拿捏小指令</div>
+              </div>
+              <span id="checkinBadge" class="progress-badge">0 / 5</span>
+            </div>
+            <div class="progress-track">
+              <div id="progressFill" class="progress-fill" style="width: 0%"></div>
+            </div>
+            <div id="planStepsList" class="check-list"></div>
+          </div>
+
+          <!-- Practice Video / Observation Coaching -->
+          <div class="soft-card">
+            <div class="card-head">
+              <div>
+                <h3>🎬 练完不太顺？让我帮你挑毛病</h3>
+                <div class="sub-cap">发 10 秒练习视频，或点选刚刚遇到的情况</div>
+              </div>
+            </div>
+
+            <div class="coach-controls">
+              <select id="coachDaySelect" class="pill-select">
+                <option value="1">Day 1 · 响片充能</option>
+                <option value="2" selected>Day 2 · 引导坐下</option>
+                <option value="3">Day 3-4 · 加上口令</option>
+                <option value="5">Day 5-6 · 塑形握手</option>
+                <option value="7">Day 7 · 巩固组合</option>
+              </select>
+              <label class="icon-pill">
+                📹 选视频/图
+                <input id="coachMediaInput" type="file" accept="video/*,image/*" hidden />
+              </label>
+            </div>
+            <div id="coachMediaPreview" class="media-strip hidden"></div>
+
+            <div class="quick-ask-row" style="margin-bottom: 10px;">
+              <button class="quick-pill coach-preset" data-text="刚刚练坐下，小猫坐下后我低头找冻干花了3秒，递给它时它已经站起来了，还会扑手。">
+                ⏱ 掏零食慢了，猫站起来了
+              </button>
+              <button class="quick-pill coach-preset" data-text="练了快5分钟，小猫有点飞机耳开始甩尾巴走开了。">
+                😾 练一半飞机耳走开
+              </button>
+              <button class="quick-pill coach-preset" data-text="小猫闻了一下冻干就走，完全不爱吃没兴趣。">
+                🐟 闻了冻干就走
+              </button>
+            </div>
+
+            <textarea
+              id="coachInput"
+              rows="2"
+              placeholder="补充说说刚刚发生了什么（例如：给冻干晚了 3 秒）..."
+            ></textarea>
+            <button id="coachSubmitBtn" class="cta-btn full-btn" type="button" style="margin-top: 10px;">
+              生成纠偏建议
+            </button>
+            <div id="coachResult" class="coach-out"></div>
+          </div>
+        </section>
+
+        <!-- TAB 3: 养猫宝典 -->
+        <section id="tab-library" class="tab-view">
+          <div class="soft-card">
+            <h3>✨ 科学养猫主题宝典</h3>
+            <div class="sub-cap" style="margin-bottom: 12px;">点一下直接看分步方案与精选示范视频</div>
+            <div id="topicGrid" class="topic-grid"></div>
+          </div>
+
+          <div class="soft-card">
+            <div class="card-head">
+              <div>
+                <h3>🛡 我们的权威知识源</h3>
+                <div class="sub-cap">拒绝营销号伪科学，每条建议均来自真实文献</div>
+              </div>
+              <span id="sourceCountPill" class="trust-pill-sm">6 篇</span>
+            </div>
+            <div id="sourceShelf" class="source-list"></div>
+          </div>
+
+          <!-- Quiet Collapsible Content-Ops Tool (keeps Phase 2 extraction demo 1 click away without cluttering UX) -->
+          <details class="ops-drawer">
+            <summary>🧪 内容后台演示：从一手英文论文自动提取卡片</summary>
+            <div class="ops-body">
+              <div class="sub-cap" style="margin-bottom: 8px;">
+                选择一篇真实论文摘录，体验 AI 结构化抽取 + 4 道循证安全门禁校验：
+              </div>
+              <div class="quick-ask-row" style="margin-bottom: 10px;">
+                <button class="quick-pill extract-preset" data-src="src_pratsch_2018_carrier">Pratsch 2018 航空箱</button>
+                <button class="quick-pill extract-preset" data-src="src_vitale_2017_preference">Vitale 2017 猫偏好</button>
+                <button class="quick-pill extract-preset" data-src="src_kogan_2017_clicker">Kogan 2017 响片</button>
+              </div>
+              <input id="extractTitle" class="ops-input" type="text" placeholder="论文/指南标题" />
+              <div class="ops-two-col">
+                <input id="extractDoi" class="ops-input" type="text" placeholder="DOI / PMID" />
+                <select id="extractLevel" class="ops-input">
+                  <option value="A">Level A · 国际指南</option>
+                  <option value="B" selected>Level B · 学术论文</option>
+                  <option value="C">Level C · 专家实务</option>
+                </select>
+              </div>
+              <textarea id="extractRawText" class="ops-input" rows="4" placeholder="粘贴英文研究原文..."></textarea>
+              <div class="ops-footer">
+                <label class="ops-check">
+                  <input id="extractPersist" type="checkbox" checked />
+                  过门禁后自动加入宝典
+                </label>
+                <button id="extractBtn" class="mini-cta" type="button">抽取并校验</button>
+              </div>
+              <div id="extractResult" style="margin-top: 10px;"></div>
+            </div>
+          </details>
+        </section>
+      </main>
+
+      <!-- Clean 3-Tab Consumer Bottom Navigation -->
+      <nav class="bottom-bar">
+        <button class="tab-btn active" data-tab="ask" type="button">
+          <span class="tab-ic">🐾</span>
+          <span>问管家</span>
+        </button>
+        <button class="tab-btn" data-tab="train" type="button">
+          <span class="tab-ic">🎯</span>
+          <span>练一练</span>
+        </button>
+        <button class="tab-btn" data-tab="library" type="button">
+          <span class="tab-ic">📖</span>
+          <span>养猫宝典</span>
+        </button>
+      </nav>
+
+      <!-- Authority Citations Bottom Sheet Modal -->
+      <div id="evidenceSheet" class="sheet-backdrop hidden" role="dialog" aria-modal="true">
+        <div class="sheet-panel">
+          <div class="sheet-handle"></div>
+          <div class="sheet-head">
+            <div>
+              <div class="sheet-title">🛡 权威科学依据</div>
+              <div class="sub-cap">所有建议均经过国际猫科指南或同行评审研究核验</div>
+            </div>
+            <button id="closeSheetBtn" class="sheet-close" type="button">✕</button>
+          </div>
+          <div id="sheetContent" class="sheet-body"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

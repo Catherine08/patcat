@@ -1,0 +1,39 @@
+{
+  "expo": {
+    "name": "CatCat 养猫管家",
+    "slug": "catcat",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "backgroundColor": "#FFFBF4",
+    "splash": {
+      "backgroundColor": "#FFFBF4",
+      "resizeMode": "contain"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.catcat.care",
+      "infoPlist": {
+        "NSCameraUsageDescription": "CatCat 需要使用相机拍摄小猫行为视频、照片或猫粮配料表，为你提供科学分析与纠偏。",
+        "NSPhotoLibraryUsageDescription": "CatCat 需要访问相册，以便你选择已拍好的小猫视频或照片进行科学分析。",
+        "NSMicrophoneUsageDescription": "CatCat 需要使用麦克风进行语音提问或录制含猫咪叫声的短视频。"
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#FFFBF4",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-audio"
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+[
+  {
+    "cat_id": "cat_tuanzi",
+    "name": "团子",
+    "age_months": 4,
+    "life_stage": "kitten",
+    "breed": "英国短毛猫",
+    "neutered": false,
+    "food_motivated": true,
+    "temperament": ["好奇心强", "精力旺盛", "注意力易分散"],
+    "primary_motivators": ["鸡肉冻干", "猫条肉泥", "羽毛逗猫棒"],
+    "known_issues": ["看到零食容易起跳扑手抓人"],
+    "notes": "刚到家 3 周，想先学会坐下和握手，顺便改掉扑手抓人的习惯"
+  },
+  {
+    "cat_id": "cat_naicha",
+    "name": "奶茶",
+    "age_months": 8,
+    "life_stage": "kitten",
+    "breed": "布偶猫",
+    "neutered": true,
+    "food_motivated": false,
+    "temperament": ["性格温顺", "对零食兴趣一般", "慢热敏感"],
+    "primary_motivators": ["羽毛逗猫棒短时互动", "轻柔挠下巴", "梳毛"],
+    "known_issues": ["不爱吃冻干，用零食诱惑没反应", "进航空箱容易紧张"],
+    "notes": "用于验证 Vitale Shreve (2017) 非食物强化物的个体自适应方案"
+  }
+]

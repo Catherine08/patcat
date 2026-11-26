@@ -1,0 +1,288 @@
+[
+  {
+    "card_id": "card_kitten_clicker_basics",
+    "topic": "training",
+    "emoji": "🐾",
+    "title_zh": "教小猫坐下与握手",
+    "headline_zh": "小猫学不会不是笨，是奖励晚了那 1 秒",
+    "one_liner_zh": "用响片“咔哒”声在动作达成瞬间按下快门，再立刻给绿豆大奖励，5–7 天就能听懂。",
+    "evidence_level": "A",
+    "session_minutes": 3,
+    "expected_timeline_zh": "5–7天见效",
+    "triggers_zh": ["坐下", "握手", "击掌", "训练", "响片", "简单任务", "听懂指令", "学技能", "转圈"],
+    "steps": [
+      {
+        "step_no": 1,
+        "day_range": "Day 1",
+        "title": "给响片充能（声音 = 好事）",
+        "action_zh": "不要求任何动作。按 1 下响片（或说“好”）→ 立刻喂 1 颗绿豆大冻干，重复 8–10 次，听到声音就回头找你即完成！",
+        "pass_tip": "听见响片 1 秒内转头看向你的手",
+        "avoid_tip": "别先晃零食再按响片，顺序反了猫只看零食"
+      },
+      {
+        "step_no": 2,
+        "day_range": "Day 2",
+        "title": "低位引导学会“坐下”",
+        "action_zh": "冻干放鼻尖前 2 厘米，沿头顶后上方慢移。猫抬头时屁股自然落座——触地瞬间立刻“咔哒”并给零食！",
+        "pass_tip": "连续 5 次自然坐下，不起跳扑手",
+        "avoid_tip": "手举太高会诱发扑手；掏零食慢 2 秒会误奖“站起”"
+      },
+      {
+        "step_no": 3,
+        "day_range": "Day 3-4",
+        "title": "加上口令“坐下”，淡出诱饵",
+        "action_zh": "空手引导前轻说 1 遍“坐下”→ 坐稳瞬间按响片 → 另一只手递零食，让它明白空手照样有奖。",
+        "pass_tip": "空手配合口令 5 次里成功 4 次",
+        "avoid_tip": "别连喊五六遍“坐下”，说 1 遍静等 3 秒即可"
+      },
+      {
+        "step_no": 4,
+        "day_range": "Day 5-6",
+        "title": "小步引导“握手 / 击掌”",
+        "action_zh": "先坐稳，握零食的拳头放胸前低处。只要它抬起一点前爪立刻“咔哒”给奖！逐步升级：抬爪 → 碰掌心 → 稳搭 1 秒。",
+        "pass_tip": "摊开手掌说“握手”，主动抬爪轻拍",
+        "avoid_tip": "别直接去抓猫爪硬摆姿势，会触发抗拒抽手"
+      },
+      {
+        "step_no": 5,
+        "day_range": "Day 7",
+        "title": "双指令组合 + 开心收尾",
+        "action_zh": "换两个安静房间各练 2 分钟，交替练“坐下”和“握手”，挑一次漂亮表现给 2 颗大奖立刻结束。",
+        "pass_tip": "耳朵朝前放松，稳定响应两个指令",
+        "avoid_tip": "学得快也别连练 10 分钟，留住下次兴趣"
+      }
+    ],
+    "dont_do_pills": ["✕ 别打骂或喷水", "✕ 别强按屁股/掰爪", "✕ 单次别超 3 分钟"],
+    "coaching_rubric": [
+      "标记音是否卡在动作发生 1 秒内",
+      "零食是否提前捏在手里且切成绿豆大小",
+      "诱饵高度是否贴近鼻尖、未诱发起跳扑手",
+      "单次是否 ≤ 3 分钟且猫咪无飞机耳/甩尾"
+    ],
+    "citations": ["src_kogan_2017_clicker", "src_quimby_2021_lifestage", "src_vitale_2017_preference", "src_rodan_2022_catfriendly"]
+  },
+  {
+    "card_id": "card_impulse_control_play",
+    "topic": "behavior",
+    "emoji": "✋",
+    "title_zh": "改掉扑手抢食与咬手",
+    "headline_zh": "扑手不是淘气，是还没学会「坐稳才有吃的」",
+    "one_liner_zh": "练前用逗猫棒放电 5 分钟，再用“握拳克制”立规矩：扑爪没反应，四脚落地秒拿冻干。",
+    "evidence_level": "A",
+    "session_minutes": 3,
+    "expected_timeline_zh": "3–5天改善",
+    "triggers_zh": ["扑手", "抓手", "抢冻干", "咬手", "咬脚", "抓伤", "静不下心", "咬人"],
+    "steps": [
+      {
+        "step_no": 1,
+        "day_range": "Day 1-2",
+        "title": "握拳克制（爪落地才开手）",
+        "action_zh": "掌心攥住冻干放低静止。小猫扒拳头时紧闭手掌不出声；只要它停爪后退半步或四脚站稳，立刻“咔哒”张手喂食！",
+        "pass_tip": "面对紧握拳头能主动停爪等 2 秒",
+        "avoid_tip": "别喊叫甩手，移动的手反而像逃跑猎物"
+      },
+      {
+        "step_no": 2,
+        "day_range": "Day 3-4",
+        "title": "改放地面/小碟投喂",
+        "action_zh": "训练奖励直接轻放地面或小硅胶垫上，让它低头吃而不是起跳扑抢手指。",
+        "pass_tip": "连续 10 次喂奖励零抓手",
+        "avoid_tip": "爪子搭手上时千万别心软松手给吃"
+      },
+      {
+        "step_no": 3,
+        "day_range": "Day 5-7",
+        "title": "每天 2 次逗猫棒捕猎循环",
+        "action_zh": "用长杆逗猫棒模拟猎物（躲藏→追逐→扑咬 20 秒→喂正餐），把捕猎精力全部消耗在玩具上，绝不用手指逗猫。",
+        "pass_tip": "平时突袭人手脚的频率明显下降",
+        "avoid_tip": "别只照激光笔不给可撕咬实体玩具"
+      }
+    ],
+    "dont_do_pills": ["✕ 别弹鼻/喷水", "✕ 别猛抽手刺激捕猎", "✕ 别用裸手逗猫"],
+    "coaching_rubric": [
+      "扑爪时手是否保持低位静止紧闭且静音",
+      "是否精准在四脚落地瞬间立刻标记奖励",
+      "练前是否先用逗猫棒释放过剩精力"
+    ],
+    "citations": ["src_ellis_2013_five_pillars", "src_quimby_2021_lifestage", "src_rodan_2022_catfriendly"]
+  },
+  {
+    "card_id": "card_food_safety_scanner",
+    "topic": "food_safety",
+    "emoji": "🥫",
+    "title_zh": "能不能吃 & 配料表扫雷",
+    "headline_zh": "看清 3 个红线成分，3 秒避开伤肾毒物与劣质粮",
+    "one_liner_zh": "直接拍下食物、绿植或猫粮配料表，按 WSAVA 与 ASPCA 安全红线秒出「安全 / 慎吃 / 剧毒」结论。",
+    "evidence_level": "A",
+    "session_minutes": 2,
+    "expected_timeline_zh": "3秒出结论",
+    "triggers_zh": ["能不能吃", "能吃吗", "配料表", "猫粮", "零食", "中毒", "水果", "植物", "吃什么"],
+    "steps": [
+      {
+        "step_no": 1,
+        "day_range": "第 1 步",
+        "title": "先排绝对剧毒黑名单",
+        "action_zh": "百合花（含花粉/花瓶水）、洋葱/大蒜/韭菜、葡萄/葡萄干、巧克力/咖啡、木糖醇、人用止痛退烧药，哪怕极少量都严禁接触！",
+        "pass_tip": "家里绿植与餐桌调料彻底隔离剧毒物",
+        "avoid_tip": "别抱侥幸心理喂带葱蒜炒过的菜或汤"
+      },
+      {
+        "step_no": 2,
+        "day_range": "第 2 步",
+        "title": "猫粮配料表 3 秒速查",
+        "action_zh": "一看前 3 位是否为明确肉类（如鲜鸡肉/脱骨鸡肉而非模糊“肉粉”）；二看粗蛋白与牛磺酸达标且符合 AAFCO/GB 全价标准；三避开高盐糖与不明诱食剂。",
+        "pass_tip": "拍下包装背面「原料组成+成分分析保证值」让管家逐项扫雷",
+        "avoid_tip": "别只看正面“无谷/网红”宣传语买粮"
+      },
+      {
+        "step_no": 3,
+        "day_range": "第 3 步",
+        "title": "安全加餐不超过每日热量 10%",
+        "action_zh": "无盐水煮鸡胸、少量熟南瓜泥或专业猫冻干可做训练奖励，但零食总热量严格不超过全天 10%（WSAVA 营养指南），避免挑食和营养失衡。",
+        "pass_tip": "幼猫主食选标注「幼猫/全阶段」的全价粮",
+        "avoid_tip": "别给未乳糖水解的纯牛奶或熟鸡鸭脆骨"
+      }
+    ],
+    "dont_do_pills": ["✕ 严禁百合/葱蒜/葡萄", "✕ 严禁人用退烧止痛药", "✕ 零食别超全天 10%"],
+    "coaching_rubric": [
+      "拍摄配料表时是否把「原料组成」和「营养成分表」拍清楚",
+      "是否明确区分了剧毒物、慎吃物与安全辅食"
+    ],
+    "citations": ["src_freeman_2011_wsava", "src_quimby_2021_lifestage"]
+  },
+  {
+    "card_id": "card_carrier_cooperative_care",
+    "topic": "care",
+    "emoji": "🧳",
+    "title_zh": "航空箱低应激脱敏",
+    "headline_zh": "别等看病才搬猫包，平时把它变成“零食安全屋”",
+    "one_liner_zh": "拆门常驻摆放 + 箱内喂食 + 2 秒短关门渐进脱敏，出门就医不再哈气挣扎。",
+    "evidence_level": "A",
+    "session_minutes": 3,
+    "expected_timeline_zh": "7–14天改善",
+    "triggers_zh": ["航空箱", "猫包", "去医院", "出门应激", "进箱", "哈气"],
+    "steps": [
+      {
+        "step_no": 1,
+        "day_range": "Day 1-3",
+        "title": "拆门常驻 + 箱内藏小零食",
+        "action_zh": "把顶开式硬壳航空箱拆门放客厅角落，铺有猫气味的毯子，把冻干或罐头由浅入深放进箱内，让它完全自主走入。",
+        "pass_tip": "愿意全身走进航空箱吃东西或午睡",
+        "avoid_tip": "千万别趁它钻进去偷袭锁门"
+      },
+      {
+        "step_no": 2,
+        "day_range": "Day 4-5",
+        "title": "轻合箱门 2 秒 → 递肉泥立刻开",
+        "action_zh": "装门但敞开。主动进去后轻合门 2 秒同时隔网喂肉泥立刻重开，逐步延长到 15 秒。",
+        "pass_tip": "关门 15 秒内安静舔肉泥、不抓门",
+        "avoid_tip": "第一次就锁门 5 分钟会直接吓退"
+      },
+      {
+        "step_no": 3,
+        "day_range": "Day 6-7",
+        "title": "双手平稳托底微抬 3 秒",
+        "action_zh": "锁门后双手托住箱底稳稳离地 3 秒轻放，给大奖开门；习惯后在屋里缓步走 5 步。",
+        "pass_tip": "平托 10 秒保持平稳，开门不惊慌逃窜",
+        "avoid_tip": "别单手拎把手左右猛晃"
+      }
+    ],
+    "dont_do_pills": ["✕ 别倒塞强推入箱", "✕ 别偷袭锁门", "✕ 别单手猛晃提箱"],
+    "coaching_rubric": [
+      "猫咪是否全程自主走入航空箱",
+      "关门与抬起是否按秒级递增",
+      "移动时是否双手平稳托底"
+    ],
+    "citations": ["src_pratsch_2018_carrier", "src_rodan_2022_catfriendly", "src_quimby_2021_lifestage"]
+  },
+  {
+    "card_id": "card_nail_trim_desensitize",
+    "topic": "care",
+    "emoji": "✂️",
+    "title_zh": "剪指甲零挣扎脱敏",
+    "headline_zh": "别一次剪完 10 根！一次剪 1 根给一口肉泥最管用",
+    "one_liner_zh": "从摸爪给奖到只剪 1 根透明尖端，用合作护理代替强行按住，让小猫不再见剪刀就跑。",
+    "evidence_level": "A",
+    "session_minutes": 3,
+    "expected_timeline_zh": "5–7天配合",
+    "triggers_zh": ["剪指甲", "剪爪子", "指甲刀", "挣扎", "不让碰爪", "抓伤"],
+    "steps": [
+      {
+        "step_no": 1,
+        "day_range": "Day 1-2",
+        "title": "碰爪给奖（摸脚 = 有肉泥）",
+        "action_zh": "趁小猫放松犯困时，轻碰一下肉垫 1 秒立刻撤手给舔一口肉泥；接受后再轻按肉垫让指甲探出 1 秒即奖励。",
+        "pass_tip": "轻按肉垫探出指甲时不抽爪、不甩尾",
+        "avoid_tip": "别一上来就拿指甲刀按住不放"
+      },
+      {
+        "step_no": 2,
+        "day_range": "Day 3-4",
+        "title": "听声音 + 每天只剪 1 根透明尖",
+        "action_zh": "拿猫指甲剪在旁边剪一根生意大利面让它适应“咔嚓”声并给奖；随后只剪 1 根最前端透明弯钩（离粉色血线留 2 毫米安全区），剪完立刻夸奖结束！",
+        "pass_tip": "顺利剪下 1–2 根且情绪放松",
+        "avoid_tip": "宁可少剪别贪心，剪到粉色血线会留长期阴影"
+      },
+      {
+        "step_no": 3,
+        "day_range": "Day 5-7",
+        "title": "分 2–3 次轻松剪完",
+        "action_zh": "每次只剪 2–4 根就收工，前爪一般 2–3 周修一次透明尖，让剪指甲变成平静的“肉泥时间”。",
+        "pass_tip": "听到指甲剪声不再逃跑",
+        "avoid_tip": "一旦出现飞机耳或低吼立刻放开，绝不硬按"
+      }
+    ],
+    "dont_do_pills": ["✕ 别强行按死剪完10根", "✕ 别逼近粉色血线", "✕ 别用人用钝指甲刀"],
+    "coaching_rubric": [
+      "是否只修透明弯钩尖端、避开粉色血线",
+      "是否做到“剪 1–2 根立刻给奖暂停”而不是强按到底",
+      "小猫出现抽爪/甩尾时是否立即松手休息"
+    ],
+    "citations": ["src_rodan_2022_catfriendly", "src_quimby_2021_lifestage"]
+  },
+  {
+    "card_id": "card_house_soiling_triage",
+    "topic": "behavior",
+    "emoji": "🧻",
+    "title_zh": "乱尿 / 不在猫砂盆排泄排查",
+    "headline_zh": "猫乱尿绝不是“报复你”，先排泌尿病再改猫砂盆",
+    "one_liner_zh": "依据 AAFP/ISFM 乱尿指南：先确认排尿顺畅无疼痛，再按「猫数+1、大盆、无香细砂、酶分解去味」逐项排查。",
+    "evidence_level": "A",
+    "session_minutes": 3,
+    "expected_timeline_zh": "3–7天定位",
+    "triggers_zh": ["乱尿", "尿床上", "尿沙发", "不在猫砂盆", "乱拉", "猫砂盆", "报复"],
+    "steps": [
+      {
+        "step_no": 1,
+        "day_range": "优先必查",
+        "title": "先排除泌尿疾病（第一铁律）",
+        "action_zh": "观察单次尿团是否正常大小、有无血丝或频繁少量蹲盆；若排尿少、哭叫或反复进出砂盆，必须先去医院查尿检排除膀胱炎/结石（切勿当成坏习惯训斥）。",
+        "pass_tip": "确认尿量正常、精神食欲好，再进入环境优化",
+        "avoid_tip": "千万别把生病引起的乱尿误当成“猫在报复”"
+      },
+      {
+        "step_no": 2,
+        "day_range": "当天整改",
+        "title": "猫砂盆黄金 4 条核对",
+        "action_zh": "① 数量 = 猫数 + 1；② 盆长 ≥ 猫身长 1.5 倍，优先开放式大盆；③ 换无香精细膨润土/豆腐砂，厚度 5–7 厘米；④ 放安静通风处（远离洗衣机和饭碗），每天至少铲 1–2 次。",
+        "pass_tip": "拍下猫砂盆摆放位置照片发给管家检查盲区",
+        "avoid_tip": "别选带浓香除臭剂的猫砂或过窄封闭盖"
+      },
+      {
+        "step_no": 3,
+        "day_range": "彻底除味",
+        "title": "用宠物专用生物酶彻底去味",
+        "action_zh": "被尿过的床单/沙发必须用宠物专用「生物酶除味剂」充分浸润分解尿酸结晶（普通消毒液和洗衣液去不掉猫鼻能闻到的气味，会导致它反复回到同一处尿）。",
+        "pass_tip": "彻底除味后连续 7 天稳定回到猫砂盆排泄",
+        "avoid_tip": "严禁按头闻尿、打骂或用含氨清洁剂（气味像尿更招尿）"
+      }
+    ],
+    "dont_do_pills": ["✕ 严禁按头闻尿/打骂", "✕ 别用浓香猫砂", "✕ 别用含氨/普通消毒水去味"],
+    "coaching_rubric": [
+      "是否先排除了尿频、尿血或尿闭等医学原因",
+      "猫砂盆尺寸、无香细砂、摆放位置与铲屎频率是否全部达标",
+      "原乱尿位置是否已用生物酶彻底除味"
+    ],
+    "citations": ["src_carney_2014_housesoiling", "src_ellis_2013_five_pillars", "src_quimby_2021_lifestage"]
+  }
+]

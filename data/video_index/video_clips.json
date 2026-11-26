@@ -1,0 +1,57 @@
+[
+  {
+    "clip_id": "vid_bili_bv1plwa6depe_01",
+    "platform": "bilibili",
+    "video_id": "BV1PLWa6dEPE",
+    "url": "https://www.bilibili.com/video/BV1PLWa6dEPE",
+    "title": "正向科学训猫实操示范（精选案例）",
+    "creator_credential": "B站专业宠物行为科普视频",
+    "curation_badge_zh": "精选实操案例",
+    "matched_card_ids": ["card_kitten_clicker_basics", "card_impulse_control_play"],
+    "watch_tags": ["① 先按响片再给零食", "② 手放低防扑抓", "③ 耳朵朝前才放松"]
+  },
+  {
+    "clip_id": "vid_bili_catschool_clicker_ref",
+    "platform": "bilibili_search",
+    "video_id": "Cat School 响片训练",
+    "url": "https://search.bilibili.com/all?keyword=Cat%20School%20%E5%93%8D%E7%89%87%E8%AE%AD%E7%BB%83",
+    "title": "Cat School 响片基础合集（坐下 / 击掌 / 目标棒）",
+    "creator_credential": "国际正向训猫示范系列",
+    "curation_badge_zh": "零搜词直达",
+    "matched_card_ids": ["card_kitten_clicker_basics"],
+    "watch_tags": ["① 1 秒咔哒节奏", "② 目标棒引导坐下", "③ 短平快收尾"]
+  },
+  {
+    "clip_id": "vid_bili_carrier_desensitize_ref",
+    "platform": "bilibili_search",
+    "video_id": "航空箱正向脱敏示范",
+    "url": "https://search.bilibili.com/all?keyword=%E7%8C%AB%E5%92%AA%20%E8%88%AA%E7%A9%BA%E7%AE%B1%20%E6%AD%A3%E5%90%91%E8%AE%AD%E7%BB%83%20%E8%84%B1%E6%95%8F",
+    "title": "猫咪主动进航空箱 · 正向脱敏实操示范",
+    "creator_credential": "正向无压脱敏精选检索",
+    "curation_badge_zh": "正向脱敏直达",
+    "matched_card_ids": ["card_carrier_cooperative_care"],
+    "watch_tags": ["① 拆门自主走入", "② 隔网喂肉泥关门", "③ 双手托底不晃"]
+  },
+  {
+    "clip_id": "vid_bili_nail_trim_ref",
+    "platform": "bilibili_search",
+    "video_id": "猫咪无压剪指甲脱敏",
+    "url": "https://search.bilibili.com/all?keyword=%E7%8C%AB%E5%92%AA%20%E5%89%AA%E6%8C%87%E7%94%B2%20%E6%AD%A3%E5%90%91%E8%84%B1%E6%95%8F%20%E8%A1%80%E7%BA%BF",
+    "title": "猫咪正向脱敏剪指甲示范（避开血线 + 一根一奖）",
+    "creator_credential": "合作护理正向示范检索",
+    "curation_badge_zh": "看准血线示范",
+    "matched_card_ids": ["card_nail_trim_desensitize"],
+    "watch_tags": ["① 看清粉色血线", "② 只剪透明弯钩", "③ 剪1根给口肉泥"]
+  },
+  {
+    "clip_id": "vid_bili_housesoiling_ref",
+    "platform": "bilibili_search",
+    "video_id": "猫咪乱尿猫砂盆科学排查",
+    "url": "https://search.bilibili.com/all?keyword=%E7%8C%AB%E5%92%AA%20%E4%B9%B1%E5%B0%BF%20%E7%8C%AB%E7%A0%82%E7%9B%86%20%E7%A7%91%E5%AD%A6%E6%8E%92%E6%9F%A5",
+    "title": "猫咪乱尿原因排查 & 猫砂盆正确摆放示范",
+    "creator_credential": "兽医与猫行为科普检索",
+    "curation_badge_zh": "环境排查示范",
+    "matched_card_ids": ["card_house_soiling_triage"],
+    "watch_tags": ["① 盆长≥1.5倍身长", "② 远离吵闹与饭碗", "③ 生物酶彻底除味"]
+  }
+]

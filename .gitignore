@@ -1,0 +1,26 @@
+# Secrets & environment
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Local runtime SQLite DB
+data/runtime/
+
+# Node / Expo
+ios-app/node_modules/
+ios-app/.expo/
+ios-app/dist/
+ios-app/web-build/
+*.tsbuildinfo
+
+# OS / IDE
+.DS_Store
+.vscode/
+.idea/

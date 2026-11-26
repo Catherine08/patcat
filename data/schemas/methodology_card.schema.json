@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SlimMethodologyCard",
+  "type": "object",
+  "required": [
+    "card_id",
+    "topic",
+    "emoji",
+    "title_zh",
+    "headline_zh",
+    "one_liner_zh",
+    "evidence_level",
+    "session_minutes",
+    "expected_timeline_zh",
+    "triggers_zh",
+    "steps",
+    "dont_do_pills",
+    "coaching_rubric",
+    "citations"
+  ],
+  "properties": {
+    "card_id": { "type": "string", "minLength": 3 },
+    "topic": { "type": "string", "enum": ["training", "behavior", "care", "food_safety"] },
+    "emoji": { "type": "string", "minLength": 1 },
+    "title_zh": { "type": "string", "minLength": 3 },
+    "headline_zh": { "type": "string", "minLength": 6 },
+    "one_liner_zh": { "type": "string", "minLength": 10 },
+    "evidence_level": { "type": "string", "enum": ["A", "B", "C"] },
+    "session_minutes": { "type": "number", "minimum": 1, "maximum": 5 },
+    "expected_timeline_zh": { "type": "string", "minLength": 2 },
+    "triggers_zh": { "type": "array", "minItems": 2, "items": { "type": "string" } },
+    "steps": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "required": ["step_no", "day_range", "title", "action_zh", "pass_tip", "avoid_tip"],
+        "properties": {
+          "step_no": { "type": "integer", "minimum": 1 },
+          "day_range": { "type": "string" },
+          "title": { "type": "string" },
+          "action_zh": { "type": "string", "minLength": 8 },
+          "pass_tip": { "type": "string" },
+          "avoid_tip": { "type": "string" }
+        }
+      }
+    },
+    "dont_do_pills": { "type": "array", "minItems": 2, "maxItems": 4, "items": { "type": "string" } },
+    "coaching_rubric": { "type": "array", "minItems": 2, "items": { "type": "string" } },
+    "citations": { "type": "array", "minItems": 1, "items": { "type": "string" } }
+  }
+}
