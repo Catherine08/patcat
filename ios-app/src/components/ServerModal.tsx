@@ -41,7 +41,7 @@ export const ServerModal: React.FC<ServerModalProps> = ({
         <Pressable style={styles.card} onPress={() => {}}>
           <Text style={styles.title}>⚙️ 连接与多模态 AI 设置</Text>
           <Text style={styles.sub}>
-            手机与电脑在同一 Wi-Fi 下会自动发现电脑地址；如未自动连上，请填入电脑局域网 IP（端口 18888）。
+            默认直接复用 Expo 的 8081 端口免防火墙转发到本机后端；如部署在云服务器，也可在此手动填写地址。
           </Text>
 
           <View

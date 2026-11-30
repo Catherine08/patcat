@@ -12,31 +12,33 @@ import {
   VideoProofClip,
 } from '../types/api';
 
-const DEFAULT_PORT = 18888;
+const DEFAULT_BACKEND_PORT = 18888;
 
-function extractHost(uri?: string | null): string | null {
+function extractOriginWithPort(uri?: string | null): string | null {
   if (!uri) return null;
-  const cleaned = uri.replace(/^[a-zA-Z]+:\/\//, '');
-  const host = cleaned.split('/')[0]?.split(':')[0];
+  const cleaned = uri.replace(/^[a-zA-Z]+:\/\//, '').split('/')[0];
+  if (!cleaned) return null;
+  const [host, port] = cleaned.split(':');
   if (!host || host === 'localhost' || host === '127.0.0.1') return null;
-  return host;
+  // Reuse Expo Metro's own reachable port (e.g. 8081), which proxies /api/* to 127.0.0.1:18888!
+  // This works through Windows/Mac firewalls and even Expo tunnel without opening a second port.
+  return port ? `http://${host}:${port}` : `http://${host}`;
 }
 
 function inferDefaultBaseUrl(): string {
-  // Automatically discover computer's LAN IP when running on a physical iPhone via Expo Go
   const manifest2Host = (
     Constants as unknown as { manifest2?: { extra?: { expoGo?: { debuggerHost?: string } } } }
   ).manifest2?.extra?.expoGo?.debuggerHost;
 
-  const host =
-    extractHost(Constants.expoConfig?.hostUri) ??
-    extractHost(manifest2Host) ??
-    extractHost(Constants.linkingUri);
+  const metroOrigin =
+    extractOriginWithPort(Constants.expoConfig?.hostUri) ??
+    extractOriginWithPort(manifest2Host) ??
+    extractOriginWithPort(Constants.linkingUri);
 
-  if (host) {
-    return `http://${host}:${DEFAULT_PORT}`;
+  if (metroOrigin) {
+    return metroOrigin;
   }
-  return `http://127.0.0.1:${DEFAULT_PORT}`;
+  return `http://127.0.0.1:${DEFAULT_BACKEND_PORT}`;
 }
 
 let currentBaseUrl = inferDefaultBaseUrl();
@@ -52,9 +54,9 @@ export function setApiBaseUrl(nextUrl: string): void {
   }
 }
 
-async function requestOnce<T>(path: string, init?: RequestInit): Promise<T> {
+async function requestOnce<T>(path: string, init?: RequestInit, timeoutMs = 45000): Promise<T> {
   const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 30000);
+  const timeout = setTimeout(() => controller.abort(), timeoutMs);
   try {
     const resp = await fetch(`${currentBaseUrl}${path}`, {
       headers: {
@@ -74,30 +76,30 @@ async function requestOnce<T>(path: string, init?: RequestInit): Promise<T> {
   }
 }
 
-async function request<T>(path: string, init?: RequestInit): Promise<T> {
+async function request<T>(path: string, init?: RequestInit, timeoutMs = 45000): Promise<T> {
   try {
-    return await requestOnce<T>(path, init);
+    return await requestOnce<T>(path, init, timeoutMs);
   } catch (err) {
     const msg = err instanceof Error ? err.message : String(err);
     // Retry once on transient iOS NSURLSession -1005 connection-lost hiccup
     if (msg.toLowerCase().includes('connection was lost') || msg.toLowerCase().includes('network request failed')) {
       try {
         await new Promise((r) => setTimeout(r, 250));
-        return await requestOnce<T>(path, init);
+        return await requestOnce<T>(path, init, timeoutMs);
       } catch (retryErr) {
         const retryMsg = retryErr instanceof Error ? retryErr.message : String(retryErr);
         throw new Error(`${retryMsg}\n当前请求地址：${currentBaseUrl}`);
       }
     }
     if (err instanceof Error && err.name === 'AbortError') {
-      throw new Error(`连接超时（${currentBaseUrl}），请确认电脑端 8888 服务已运行且放行防火墙`);
+      throw new Error(`连接超时（${currentBaseUrl}），请确认电脑端服务正在运行`);
     }
     throw new Error(`${msg}\n当前请求地址：${currentBaseUrl}`);
   }
 }
 
 export const CatCatApi = {
-  health: () => request<HealthResponse>('/api/v1/health'),
+  health: () => request<HealthResponse>('/api/v1/health', undefined, 10000),
 
   listCats: async (): Promise<CatProfile[]> => {
     const res = await request<{ cats: CatProfile[] }>('/api/v1/cats');
