@@ -10,8 +10,9 @@ __pycache__/
 .venv/
 venv/
 
-# Local runtime SQLite DB
+# Local runtime SQLite DB & logs
 data/runtime/
+.backend.log
 
 # Node / Expo
 ios-app/node_modules/

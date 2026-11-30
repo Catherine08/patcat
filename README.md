@@ -12,10 +12,17 @@
 
 ---
 
-## 新电脑部署与苹果手机（iPhone）真机运行指南
+## 新电脑一键双击启动与苹果手机（iPhone）真机运行指南
 
-> 电脑与苹果手机连接**同一个 Wi-Fi**，苹果手机在 App Store 安装免费应用 **Expo Go** 即可直接运行（无需安装 Xcode）。
+> 电脑与苹果手机连接**同一个 Wi-Fi**，苹果手机在 App Store 安装免费应用 **Expo Go** 并登录你的 Expo 账号（无需安装 Xcode）。
 
+### 方式 A：双击一键启动（最省事，推荐）
+1. 首次拉取代码后，复制 `.env.example` 为 `.env`，填入你的 `EXPO_TOKEN`（在 https://expo.dev/settings/access-tokens 生成）、按需填代理（如 `HTTPS_PROXY=http://127.0.0.1:7897`）和可选的 `GEMINI_API_KEY`。
+2. 以后每次启动测试，直接双击仓库根目录脚本即可（自动装依赖 + 自动起后端 8888 + 自动加载代理与 Token + 弹出 Expo 二维码）：
+   - **Mac 电脑**：双击 `start_catcat_mac.command`
+   - **Windows 电脑**：双击 `start_catcat_win.bat`
+
+### 方式 B：手动命令行启动
 ```bash
 # 0. 拉取代码并安装依赖（仅首次部署执行）
 git clone https://github.com/Catherine08/patcat.git
@@ -53,6 +60,7 @@ cd ios-app && npx tsc --noEmit
 | [docs/03-KNOWLEDGE-SCHEMA.md](docs/03-KNOWLEDGE-SCHEMA.md) | 证据分级标准、5 大核心 JSON Schema、口语→术语映射规范、首批已核验一手文献与视频白名单、抽取质量门禁 | 知识库与数据管线规范 |
 | [docs/04-DEMO-AND-MVP-PLAN.md](docs/04-DEMO-AND-MVP-PLAN.md) | 阶段 2 Demo 范围与 5 组验收测试、阶段 3 苹果手机端 MVP 优先开发路线与页面蓝图 | 迭代路线与验收清单 |
 | [docs/05-DESIGN-SYSTEM.md](docs/05-DESIGN-SYSTEM.md) | **强制遵守**：暖萌活泼 × 科学权威 UI 设计语言、Design Tokens、反文字墙规则与 iOS 映射 | 视觉与交互强制规范 |
+| [docs/IDEA-BOX.md](docs/IDEA-BOX.md) | **功能灵感记录箱**：随手暂存突发产品点子与趣味脑洞（附优先级与定位边界备忘） | 灵感停车场（不打断主线） |
 
 ---
 
