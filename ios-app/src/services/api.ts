@@ -14,17 +14,27 @@ import {
 
 const DEFAULT_PORT = 8888;
 
+function extractHost(uri?: string | null): string | null {
+  if (!uri) return null;
+  const cleaned = uri.replace(/^[a-zA-Z]+:\/\//, '');
+  const host = cleaned.split('/')[0]?.split(':')[0];
+  if (!host || host === 'localhost' || host === '127.0.0.1') return null;
+  return host;
+}
+
 function inferDefaultBaseUrl(): string {
-  // Automatically discover Mac's LAN IP when running on a physical iPhone via Expo Go!
-  const hostUri =
-    Constants.expoConfig?.hostUri ??
-    (Constants as unknown as { manifest2?: { extra?: { expoGo?: { debuggerHost?: string } } } })
-      .manifest2?.extra?.expoGo?.debuggerHost;
-  if (hostUri) {
-    const host = hostUri.split(':')[0];
-    if (host && host !== 'localhost' && host !== '127.0.0.1') {
-      return `http://${host}:${DEFAULT_PORT}`;
-    }
+  // Automatically discover computer's LAN IP when running on a physical iPhone via Expo Go
+  const manifest2Host = (
+    Constants as unknown as { manifest2?: { extra?: { expoGo?: { debuggerHost?: string } } } }
+  ).manifest2?.extra?.expoGo?.debuggerHost;
+
+  const host =
+    extractHost(Constants.expoConfig?.hostUri) ??
+    extractHost(manifest2Host) ??
+    extractHost(Constants.linkingUri);
+
+  if (host) {
+    return `http://${host}:${DEFAULT_PORT}`;
   }
   return `http://127.0.0.1:${DEFAULT_PORT}`;
 }
@@ -42,12 +52,15 @@ export function setApiBaseUrl(nextUrl: string): void {
   }
 }
 
-async function request<T>(path: string, init?: RequestInit): Promise<T> {
+async function requestOnce<T>(path: string, init?: RequestInit): Promise<T> {
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 30000);
   try {
     const resp = await fetch(`${currentBaseUrl}${path}`, {
-      headers: { 'Content-Type': 'application/json' },
+      headers: {
+        'Content-Type': 'application/json',
+        Connection: 'close',
+      },
       signal: controller.signal,
       ...init,
     });
@@ -56,13 +69,30 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
       throw new Error(data.error || `服务器返回 ${resp.status}`);
     }
     return data as T;
-  } catch (err) {
-    if (err instanceof Error && err.name === 'AbortError') {
-      throw new Error('连接超时，请确认电脑端 CatCat 服务正在运行且在同一 Wi-Fi 下');
-    }
-    throw err;
   } finally {
     clearTimeout(timeout);
+  }
+}
+
+async function request<T>(path: string, init?: RequestInit): Promise<T> {
+  try {
+    return await requestOnce<T>(path, init);
+  } catch (err) {
+    const msg = err instanceof Error ? err.message : String(err);
+    // Retry once on transient iOS NSURLSession -1005 connection-lost hiccup
+    if (msg.toLowerCase().includes('connection was lost') || msg.toLowerCase().includes('network request failed')) {
+      try {
+        await new Promise((r) => setTimeout(r, 250));
+        return await requestOnce<T>(path, init);
+      } catch (retryErr) {
+        const retryMsg = retryErr instanceof Error ? retryErr.message : String(retryErr);
+        throw new Error(`${retryMsg}\n当前请求地址：${currentBaseUrl}`);
+      }
+    }
+    if (err instanceof Error && err.name === 'AbortError') {
+      throw new Error(`连接超时（${currentBaseUrl}），请确认电脑端 8888 服务已运行且放行防火墙`);
+    }
+    throw new Error(`${msg}\n当前请求地址：${currentBaseUrl}`);
   }
 }
 

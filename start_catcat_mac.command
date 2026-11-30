@@ -100,6 +100,9 @@ else
 fi
 
 LAN_IP="$(ipconfig getifaddr en0 2>/dev/null || ipconfig getifaddr en1 2>/dev/null || echo "127.0.0.1")"
+if [[ "$LAN_IP" != "127.0.0.1" && "$LAN_IP" != 198.18.* ]]; then
+  export REACT_NATIVE_PACKAGER_HOSTNAME="$LAN_IP"
+fi
 echo "📡 本机局域网后端地址：http://${LAN_IP}:8888"
 
 # 5. 强制确认 Expo CLI 已登录（否则 iPhone Expo Go 会报 not signed in）

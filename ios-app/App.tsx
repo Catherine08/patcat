@@ -110,11 +110,9 @@ function MainApp() {
     setBooting(true);
     setConnError(null);
     try {
-      const [h, catList, kb] = await Promise.all([
-        CatCatApi.health(),
-        CatCatApi.listCats(),
-        CatCatApi.listKnowledge(),
-      ]);
+      const h = await CatCatApi.health();
+      const catList = await CatCatApi.listCats();
+      const kb = await CatCatApi.listKnowledge();
       setHealth(h);
       setCats(catList);
       setCards(kb.cards);
@@ -130,7 +128,7 @@ function MainApp() {
         setActiveCardId(initialAns.primary_card_id);
         setCheckins(initialAns.checkins ?? []);
       }
-      refreshTimeline(initialCat);
+      await refreshTimeline(initialCat);
     } catch (err) {
       setHealth(null);
       setConnError(err instanceof Error ? err.message : '无法连接电脑端 CatCat 服务');

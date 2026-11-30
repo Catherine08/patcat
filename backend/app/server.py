@@ -122,14 +122,21 @@ def resolve_static_asset(rel_path: str) -> tuple[bytes, str] | None:
     return target.read_bytes(), content_type
 
 
+class CatCatHTTPServer(ThreadingHTTPServer):
+    allow_reuse_address = True
+    daemon_threads = True
+
+
 def create_handler(store: CatCatStore, llm: MultimodalLLMAdapter):
     class CatCatHandler(BaseHTTPRequestHandler):
+        protocol_version = "HTTP/1.1"
         server_version = "CatCatAPI/2.0"
 
         def _send_cors(self) -> None:
             self.send_header("Access-Control-Allow-Origin", "*")
             self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
             self.send_header("Access-Control-Allow-Headers", "Content-Type")
+            self.send_header("Connection", "close")
 
         def _send_json(self, payload: Any, status: int = HTTPStatus.OK) -> None:
             raw = json.dumps(payload, ensure_ascii=False).encode("utf-8")
@@ -149,6 +156,7 @@ def create_handler(store: CatCatStore, llm: MultimodalLLMAdapter):
         def do_OPTIONS(self) -> None:
             self.send_response(HTTPStatus.NO_CONTENT)
             self._send_cors()
+            self.send_header("Content-Length", "0")
             self.end_headers()
 
         def do_GET(self) -> None:
@@ -186,7 +194,7 @@ def create_handler(store: CatCatStore, llm: MultimodalLLMAdapter):
 def run_server(host: str = "0.0.0.0", port: int = 8888) -> None:
     store = CatCatStore()
     llm = MultimodalLLMAdapter()
-    server = ThreadingHTTPServer((host, port), create_handler(store, llm))
+    server = CatCatHTTPServer((host, port), create_handler(store, llm))
     print(f"CatCat API Server listening on http://{host}:{port} (AI mode: {llm.ai_mode})")
     try:
         server.serve_forever()
