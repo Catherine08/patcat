@@ -18,7 +18,7 @@
 
 ### 方式 A：双击一键启动（最省事，推荐）
 1. 首次拉取代码后，复制 `.env.example` 为 `.env`，填入你的 `EXPO_TOKEN`（在 https://expo.dev/settings/access-tokens 生成）、按需填代理（如 `HTTPS_PROXY=http://127.0.0.1:7897`）和可选的 `GEMINI_API_KEY`。
-2. 以后每次启动测试，直接双击仓库根目录脚本即可（自动装依赖 + 自动起后端 8888 + 自动加载代理与 Token + 弹出 Expo 二维码）：
+2. 以后每次启动测试，直接双击仓库根目录脚本即可（自动装依赖 + 自动起后端 18888 + 自动加载代理与 Token + 弹出 Expo 二维码）：
    - **Mac 电脑**：双击 `start_catcat_mac.command`
    - **Windows 电脑**：双击 `start_catcat_win.bat`
 
@@ -30,7 +30,7 @@ cd patcat
 pip3 install -r backend/requirements.txt
 cd ios-app && npm install && cd ..
 
-# 1. 终端 1：启动 CatCat 后端服务（默认监听 0.0.0.0:8888 供局域网手机直连）
+# 1. 终端 1：启动 CatCat 后端服务（默认监听 0.0.0.0:18888 供局域网手机直连）
 python3 run_demo.py
 
 # 2. 终端 2：启动 Expo iOS 服务，用苹果手机系统相机扫描终端二维码（在 Expo Go 打开）

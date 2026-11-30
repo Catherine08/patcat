@@ -12,7 +12,7 @@ import {
   VideoProofClip,
 } from '../types/api';
 
-const DEFAULT_PORT = 8888;
+const DEFAULT_PORT = 18888;
 
 function extractHost(uri?: string | null): string | null {
   if (!uri) return null;

@@ -41,7 +41,7 @@ export const ServerModal: React.FC<ServerModalProps> = ({
         <Pressable style={styles.card} onPress={() => {}}>
           <Text style={styles.title}>⚙️ 连接与多模态 AI 设置</Text>
           <Text style={styles.sub}>
-            手机与电脑在同一 Wi-Fi 下会自动发现电脑地址；如未自动连上，请填入电脑局域网 IP（端口 8888）。
+            手机与电脑在同一 Wi-Fi 下会自动发现电脑地址；如未自动连上，请填入电脑局域网 IP（端口 18888）。
           </Text>
 
           <View
@@ -61,7 +61,7 @@ export const ServerModal: React.FC<ServerModalProps> = ({
           <TextInput
             value={urlInput}
             onChangeText={setUrlInput}
-            placeholder="http://192.168.x.x:8888"
+            placeholder="http://192.168.x.x:18888"
             autoCapitalize="none"
             autoCorrect={false}
             style={styles.input}

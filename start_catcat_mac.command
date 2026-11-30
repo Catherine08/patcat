@@ -89,21 +89,36 @@ if [[ ! -d "$SCRIPT_DIR/ios-app/node_modules" ]]; then
   (cd "$SCRIPT_DIR/ios-app" && npm install) || fail_exit "npm 依赖安装失败"
 fi
 
-# 4. 后台启动 Python 后端（监听 0.0.0.0:8888 供局域网手机连接）
-if lsof -iTCP:8888 -sTCP:LISTEN >/dev/null 2>&1; then
-  echo "✔ 8888 端口已有 CatCat 后端在运行，直接复用"
+# 4. 后台启动 Python 后端（监听 0.0.0.0:18888 供局域网手机连接，并核验确为 CatCat API）
+CATCAT_PORT=18888
+if curl -fsS --noproxy '*' "http://127.0.0.1:${CATCAT_PORT}/api/v1/health" 2>/dev/null | grep -q '"CatCat API"'; then
+  echo "✔ ${CATCAT_PORT} 端口已有 CatCat 后端在运行，直接复用"
 else
-  echo "🚀 正在启动 CatCat 后端服务 (端口 8888)..."
-  python3 "$SCRIPT_DIR/run_demo.py" --host 0.0.0.0 --port 8888 > "$SCRIPT_DIR/.backend.log" 2>&1 &
+  echo "🚀 正在启动 CatCat 后端服务 (端口 ${CATCAT_PORT})..."
+  python3 "$SCRIPT_DIR/run_demo.py" --host 0.0.0.0 --port "$CATCAT_PORT" > "$SCRIPT_DIR/.backend.log" 2>&1 &
   BACKEND_PID=$!
-  sleep 1
+  BACKEND_READY=0
+  for _ in 1 2 3 4 5; do
+    sleep 1
+    if curl -fsS --noproxy '*' "http://127.0.0.1:${CATCAT_PORT}/api/v1/health" 2>/dev/null | grep -q '"CatCat API"'; then
+      BACKEND_READY=1
+      break
+    fi
+  done
+  if [[ "$BACKEND_READY" != "1" ]]; then
+    echo "------ 后端启动日志 (.backend.log) ------"
+    cat "$SCRIPT_DIR/.backend.log" || true
+    echo "----------------------------------------"
+    fail_exit "CatCat 后端未能成功监听 ${CATCAT_PORT} 端口，请查看上方日志"
+  fi
+  echo "✔ CatCat 后端健康检查通过！"
 fi
 
 LAN_IP="$(ipconfig getifaddr en0 2>/dev/null || ipconfig getifaddr en1 2>/dev/null || echo "127.0.0.1")"
 if [[ "$LAN_IP" != "127.0.0.1" && "$LAN_IP" != 198.18.* ]]; then
   export REACT_NATIVE_PACKAGER_HOSTNAME="$LAN_IP"
 fi
-echo "📡 本机局域网后端地址：http://${LAN_IP}:8888"
+echo "📡 本机局域网后端地址：http://${LAN_IP}:${CATCAT_PORT}"
 
 # 5. 强制确认 Expo CLI 已登录（否则 iPhone Expo Go 会报 not signed in）
 cd "$SCRIPT_DIR/ios-app"

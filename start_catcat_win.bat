@@ -72,9 +72,22 @@ if not exist "ios-app\node_modules" (
   popd
 )
 
-REM 4. 新窗口启动 Python 后端（监听 0.0.0.0:8888）
-echo [启动] 正在独立窗口启动 CatCat 后端服务（端口 8888）...
-start "CatCat Backend (8888)" /D "%~dp0" cmd /k python run_demo.py --host 0.0.0.0 --port 8888
+REM 4. 新窗口启动 Python 后端（监听 0.0.0.0:18888 并做健康检查）
+set "CATCAT_PORT=18888"
+curl -fsS --noproxy "*" "http://127.0.0.1:%CATCAT_PORT%/api/v1/health" 2>nul | findstr /c:"CatCat API" >nul
+if not errorlevel 1 (
+  echo [OK] %CATCAT_PORT% 端口已有 CatCat 后端在运行，直接复用
+) else (
+  echo [启动] 正在独立窗口启动 CatCat 后端服务（端口 %CATCAT_PORT%）...
+  start "CatCat Backend (%CATCAT_PORT%)" /D "%~dp0" cmd /k python run_demo.py --host 0.0.0.0 --port %CATCAT_PORT%
+  timeout /t 2 /nobreak >nul
+  curl -fsS --noproxy "*" "http://127.0.0.1:%CATCAT_PORT%/api/v1/health" 2>nul | findstr /c:"CatCat API" >nul
+  if errorlevel 1 (
+    echo [警告] 暂未检测到 %CATCAT_PORT% 健康响应，请留意新弹出的 CatCat Backend 窗口是否有报错。
+  ) else (
+    echo [OK] CatCat 后端健康检查通过（http://127.0.0.1:%CATCAT_PORT%/api/v1/health）！
+  )
+)
 
 REM 5. 强制确认 Expo CLI 已登录（未登录则自动引导登录一次并记住）
 cd /d "%~dp0ios-app"

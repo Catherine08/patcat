@@ -191,7 +191,7 @@ def create_handler(store: CatCatStore, llm: MultimodalLLMAdapter):
     return CatCatHandler
 
 
-def run_server(host: str = "0.0.0.0", port: int = 8888) -> None:
+def run_server(host: str = "0.0.0.0", port: int = 18888) -> None:
     store = CatCatStore()
     llm = MultimodalLLMAdapter()
     server = CatCatHTTPServer((host, port), create_handler(store, llm))
@@ -207,6 +207,6 @@ def run_server(host: str = "0.0.0.0", port: int = 8888) -> None:
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Run CatCat Slim API Server")
     parser.add_argument("--host", default="0.0.0.0")
-    parser.add_argument("--port", type=int, default=8888)
+    parser.add_argument("--port", type=int, default=18888)
     args = parser.parse_args()
     run_server(host=args.host, port=args.port)
